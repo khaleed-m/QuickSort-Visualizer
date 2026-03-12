@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quick Sort Visualizer - Divide and Conquer</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>🔀 Divide and Conquer Algorithm Visualizer</h1>
+        <h2>Quick Sort Algorithm</h2>
+    </header>
+
+    <main>
+        <!-- Control Panel -->
+        <section class="control-panel">
+            <div class="controls">
+                <button id="generateBtn" class="btn btn-primary">Generate Random Array</button>
+                <button id="startBtn" class="btn btn-success">Start Quick Sort</button>
+                <button id="resetBtn" class="btn btn-danger">Reset</button>
+            </div>
+            <div class="speed-control">
+                <label for="speedSlider">Animation Speed:</label>
+                <input type="range" id="speedSlider" min="1" max="100" value="50">
+                <span id="speedValue">50</span>
+            </div>
+            <div class="custom-input">
+                <label for="customArray">Custom Array (comma-separated):</label>
+                <input type="text" id="customArray" placeholder="e.g., 8,3,5,2,9,1">
+                <button id="customBtn" class="btn btn-secondary">Use Custom</button>
+            </div>
+            <div class="step-counter">
+                <span>Steps: <strong id="stepCount">0</strong></span>
+                <span>Comparisons: <strong id="compCount">0</strong></span>
+                <span>Swaps: <strong id="swapCount">0</strong></span>
+            </div>
+        </section>
+
+        <!-- Visualization Area -->
+        <section class="visualization-section">
+            <h3>Array Visualization</h3>
+            <div id="arrayContainer" class="array-container"></div>
+            <div class="legend">
+                <span class="legend-item"><span class="color-box unsorted"></span> Unsorted</span>
+                <span class="legend-item"><span class="color-box pivot"></span> Pivot</span>
+                <span class="legend-item"><span class="color-box comparing"></span> Comparing</span>
+                <span class="legend-item"><span class="color-box swapping"></span> Swapping</span>
+                <span class="legend-item"><span class="color-box sorted"></span> Sorted</span>
+            </div>
+        </section>
+
+        <!-- Recursion Visualization -->
+        <section class="recursion-section">
+            <h3>Recursion Call Stack</h3>
+            <div id="recursionTree" class="recursion-tree"></div>
+        </section>
+
+        <!-- Algorithm Explanation -->
+        <section class="explanation-section">
+            <h3>Divide and Conquer Strategy</h3>
+            <div class="explanation-grid">
+                <div class="explanation-card">
+                    <h4>🔹 DIVIDE</h4>
+                    <p>Select a <strong>pivot element</strong> (usually the last element).</p>
+                    <p>Partition the array so that:</p>
+                    <ul>
+                        <li>Elements smaller than pivot go to the left</li>
+                        <li>Elements greater than pivot go to the right</li>
+                    </ul>
+                    <p>The pivot is now in its correct sorted position.</p>
+                </div>
+                <div class="explanation-card">
+                    <h4>⚔️ CONQUER</h4>
+                    <p>Recursively apply Quick Sort to:</p>
+                    <ul>
+                        <li><strong>Left partition</strong> (elements smaller than pivot)</li>
+                        <li><strong>Right partition</strong> (elements greater than pivot)</li>
+                    </ul>
+                    <p>Base case: Array of size 0 or 1 is already sorted.</p>
+                </div>
+                <div class="explanation-card">
+                    <h4>🔗 COMBINE</h4>
+                    <p><strong>No explicit combine step required!</strong></p>
+                    <p>Since the pivot is already in the correct position and both partitions are sorted recursively, the entire array becomes sorted automatically.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Time Complexity Section -->
+        <section class="complexity-section">
+            <h3>Time Complexity Analysis</h3>
+            <div class="complexity-grid">
+                <div class="complexity-card">
+                    <h4>Recurrence Relation</h4>
+                    <div class="formula">
+                        T(n) = T(k) + T(n-k-1) + O(n)
+                    </div>
+                    <p>Where <strong>k</strong> is the number of elements smaller than the pivot.</p>
+                    <p>The O(n) term represents the partitioning step.</p>
+                </div>
+                <div class="complexity-card">
+                    <h4>Best Case: O(n log n)</h4>
+                    <p>Occurs when the pivot divides the array into two equal halves at each step.</p>
+                    <p>The recursion tree has a height of log n, and each level does O(n) work.</p>
+                </div>
+                <div class="complexity-card">
+                    <h4>Average Case: O(n log n)</h4>
+                    <p>On average, the pivot divides the array reasonably well.</p>
+                    <p>Expected time complexity remains O(n log n) for random inputs.</p>
+                </div>
+                <div class="complexity-card">
+                    <h4>Worst Case: O(n²)</h4>
+                    <p>Occurs when the pivot is always the smallest or largest element.</p>
+                    <p>This happens with already sorted or reverse sorted arrays.</p>
+                    <p>The recursion tree becomes skewed with height n.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>Created for DAA Project - Quick Sort Visualization using Divide and Conquer</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
